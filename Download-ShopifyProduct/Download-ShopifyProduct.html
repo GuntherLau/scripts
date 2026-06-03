@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download-ShopifyProduct Guide</title>
+  <style>
+    :root { font-family: Arial, "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    body { max-width: 980px; margin: 24px auto; padding: 0 16px; color: #1f2937; }
+    h1, h2, h3 { color: #0f172a; }
+    pre { background: #f1f5f9; border: 1px solid #d1d5db; padding: 12px; border-radius: 6px; overflow: auto; }
+    code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin: 12px 0; background: #fafafa; }
+    ul { margin-top: 0; }
+    .note { background: #fff7ed; border: 1px solid #fdba74; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Download-ShopifyProduct Guide</h1>
+  <p>Download Shopify product data in the current folder:</p>
+  <ul>
+    <li><code>product.json</code></li>
+    <li><code>product.pretty.json</code></li>
+    <li><code>product-info.txt</code></li>
+    <li><code>variants.csv</code></li>
+    <li><code>image-manifest.csv</code> (with image status)</li>
+    <li><code>product-page.html</code></li>
+    <li><code>manifest.json</code></li>
+    <li><code>images/</code> image files</li>
+  </ul>
+
+  <h2>Scripts</h2>
+  <ul>
+    <li><strong>Download-ShopifyProduct.ps1</strong> (PowerShell)</li>
+    <li><strong>Download-ShopifyProduct.bat</strong> (Windows wrapper for PS1)</li>
+    <li><strong>Download-ShopifyProduct.sh</strong> (bash + Python wrapper)</li>
+  </ul>
+
+  <h2>Password input flow</h2>
+  <p>For password-protected stores, scripts try in order:</p>
+  <ol>
+    <li>Second script parameter (sh/bat)</li>
+    <li>Environment variable <code>SHOPIFY_STORE_PASSWORD</code></li>
+    <li>Interactive prompt</li>
+  </ol>
+
+  <h2>Examples</h2>
+  <p>Replace the placeholders below with your own store URL and password.</p>
+  <div class="card">
+    <pre><code>./Download-ShopifyProduct.sh "https://your-store.myshopify.com/products/your-product-handle?variant=YOUR_VARIANT_ID" "YOUR_STORE_PASSWORD"</code></pre>
+    <pre><code>./Download-ShopifyProduct.sh "https://your-store.myshopify.com/products/your-product-handle?variant=YOUR_VARIANT_ID"</code></pre>
+    <pre><code>export SHOPIFY_STORE_PASSWORD="YOUR_STORE_PASSWORD"
+./Download-ShopifyProduct.sh "https://your-store.myshopify.com/products/your-product-handle?variant=YOUR_VARIANT_ID"</code></pre>
+    <pre><code>.\Download-ShopifyProduct.ps1 -ProductUrl "https://your-store.myshopify.com/products/your-product-handle?variant=YOUR_VARIANT_ID" -Password "YOUR_STORE_PASSWORD"</code></pre>
+    <pre><code>.\Download-ShopifyProduct.bat "https://your-store.myshopify.com/products/your-product-handle?variant=YOUR_VARIANT_ID" "YOUR_STORE_PASSWORD"</code></pre>
+  </div>
+
+  <div class="note">
+    In Linux/macOS, make .sh executable first:
+    <pre><code>chmod +x Download-ShopifyProduct.sh</code></pre>
+  </div>
+
+  <h2>Image checks</h2>
+  <p>Image files are validated by response content-type and file signature. If not valid, they are marked as <code>invalid image content</code> in <code>image-manifest.csv</code>.</p>
+</body>
+</html>
